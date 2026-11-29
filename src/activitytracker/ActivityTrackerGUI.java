@@ -4,9 +4,6 @@
  */
 package activitytracker;
 import healthtrack.HealthTrackGUI;
-import sleeptracker.SleepTrackerGUI;
-import activitytracker.ActivityTrackerGUI;
-import hydratationtracker.HydratationTrackGUI;
 
 /**
  *
