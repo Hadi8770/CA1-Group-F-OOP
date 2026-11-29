@@ -4,20 +4,27 @@
  */
 package hydratationtracker;
 import java.util.ArrayList;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.Scanner;
 /**
  *
  * @author uevor
  */
-public class HydratationStats {
+public class HydratationStats  implements FileStorage {
    
     private ArrayList<HydratationTrack> records;
+    private final String fileName = "hydration_records.txt";
 
     public HydratationStats() {
         records = new ArrayList<>();
+        loadRecords();
     }
 
     public void addRecord(HydratationTrack record) {
         records.add(record);
+        saveRecords();
     }
     // Display all hydration records
     public String displayRecords() {
@@ -47,9 +54,46 @@ public class HydratationStats {
             if (records.get(i).getDate().equals(date)
                 && records.get(i).getAmount() == amount) {
                 records.remove(i);
+                saveRecords();
                 return true;
             }
         }
     return false;
+    }
+    // Save hydration records to a text file
+    @Override
+    public void saveRecords() {
+        try (FileWriter writer = new FileWriter(fileName)) {
+            for (HydratationTrack record : records) {
+                writer.write(record.getDate() + ","
+                    + record.getAmount() + "\n");
+            }
+        } 
+        catch (IOException e) {
+            System.out.println("Error saving records.");
+        }
+    }
+    // Load hydration records from a text file
+    @Override
+    public void loadRecords() {
+        File file = new File(fileName);
+        if (!file.exists()) {
+            return;
+        }
+
+        try (Scanner scanner = new Scanner(file)) {
+            records.clear();
+
+            while (scanner.hasNextLine()) {
+                String line = scanner.nextLine();
+                String[] data = line.split(",");
+                String date = data[0];
+                int amount = Integer.parseInt(data[1]);
+                records.add(new HydratationTrack(amount, date));
+            }
+        } 
+        catch (IOException e) {
+            System.out.println("Error loading records.");
+        }
     }
 }
