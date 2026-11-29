@@ -208,16 +208,6 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
         jTextField2.setText("");
     }//GEN-LAST:event_jButton1ActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
-
-    private void goHydratationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_goHydratationActionPerformed
-        // TODO add your handling code here:
-        new HydratationTrackGUI().setVisible(true);
-        this.dispose();
-    }//GEN-LAST:event_goHydratationActionPerformed
-
     private void jRadioButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton3ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jRadioButton3ActionPerformed
