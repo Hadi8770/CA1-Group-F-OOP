@@ -171,7 +171,7 @@ public class SleepTrackerGUI extends javax.swing.JFrame {
                                     .addComponent(searchUser)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
                                         .addComponent(showUser)
-                                        .addGap(89, 89, 89)
+                                        .addGap(97, 97, 97)
                                         .addComponent(jProgressBar1, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE))))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(jLabel5)
@@ -319,9 +319,8 @@ public class SleepTrackerGUI extends javax.swing.JFrame {
              JOptionPane.showMessageDialog(this, "No user was recorded");
          }else{
              for(AgeGroup user : users){
-                 details += "Name: " + user.getName() + "\n";
-                 details += "Age: " + user.getAge() + "\n";
-                 details += "Age Group: " + user.getAgeGroup() + "\n";
+                 Person person = user;
+                 details += person.displayDetails() + "\n";
              }
              JOptionPane.showMessageDialog(this, details);
          }
@@ -340,7 +339,7 @@ public class SleepTrackerGUI extends javax.swing.JFrame {
         for(AgeGroup user : users){
             if (user.getName().equalsIgnoreCase(searchName)){
                 
-                JOptionPane.showMessageDialog(this, "User found!\n" + "Name: " + user.getName() + "\n" + "Age: " + user.getAge() + "\n" + "Age Group: " + user.getAgeGroup());
+                JOptionPane.showMessageDialog(this, "User found!\n" + "Name: " + user.getName() + "\n" + " Age: " + user.getAge() + "\n" + " Age Group: " + user.getAgeGroup());
                 
                 found = true;
                 break;
