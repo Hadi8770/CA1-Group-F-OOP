@@ -21,7 +21,7 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
      */
     public ActivityTrackerGUI() {
         initComponents();
-        getContentPane().setBackground(java.awt.Color.RED);
+        getContentPane().setBackground(java.awt.Color.WHITE);
         javax.swing.ButtonGroup exerciseButtonGroup = new javax.swing.ButtonGroup();
         exerciseButtonGroup.add(jRadioButton1);
         exerciseButtonGroup.add(jRadioButton2);
