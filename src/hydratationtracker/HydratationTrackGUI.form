@@ -168,7 +168,7 @@
         </Component>
         <Component class="javax.swing.JLabel" name="title">
           <Properties>
-            <Property name="text" type="java.lang.String" value="HYDRATATION TRACKER"/>
+            <Property name="text" type="java.lang.String" value="Hydration Tracker"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="back">
@@ -228,7 +228,7 @@
         </Container>
         <Component class="javax.swing.JButton" name="goActivity">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Previusly Page"/>
+            <Property name="text" type="java.lang.String" value="Previous Page"/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="goActivityActionPerformed"/>

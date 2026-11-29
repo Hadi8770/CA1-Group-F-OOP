@@ -39,6 +39,7 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
      */
     public HydratationTrackGUI() {
         initComponents();
+        outputZone.setEditable(false);
     }
 
     /**
@@ -94,7 +95,7 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
 
         amountW.setText("Amount (ml):");
 
-        title.setText("HYDRATATION TRACKER");
+        title.setText("Hydration Tracker");
 
         back.setText("Back to menu");
         back.addActionListener(this::backActionPerformed);
@@ -115,7 +116,7 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
         outputZone.setRows(5);
         jScrollPane2.setViewportView(outputZone);
 
-        goActivity.setText("Previusly Page");
+        goActivity.setText("Previous Page");
         goActivity.addActionListener(this::goActivityActionPerformed);
 
         GoalButton.setText("Goal");
