@@ -8,39 +8,33 @@ package hydratationtracker;
  *
  * @author uevor
  */
-public class HydratationTrack {
-    
+public class HydratationTrack extends HealthRecord {
+
     private int amount;
-    private String date;
 
     // Constructor
     public HydratationTrack(int amount, String date) {
+        super(date);
         this.amount = amount;
-        this.date = date;
     }
 
-    // Getters
+    // Getter
     public int getAmount() {
         return amount;
     }
 
-    public String getDate() {
-        return date;
-    }
-
-    // Setters
+    // Setter
     public void setAmount(int amount) {
         this.amount = amount;
     }
 
-    public void setDate(String date) {
-        this.date = date;
+    @Override
+    public String getDetails() {
+        return "Date: " + getDate() + " | Amount: " + amount + " ml";
     }
 
-    // Returns the record information
     @Override
     public String toString() {
-        return "Date: " + date + " | Amount: " + amount + " ml";
+        return getDetails();
     }
-    
 }
