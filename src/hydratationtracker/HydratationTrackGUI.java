@@ -192,11 +192,13 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_addButtonActionPerformed
 
     private void searchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchActionPerformed
-        // TODO add your handling code here:
+            String date = dateField.getText();
+
+            outputZone.setText(stats.searchRecord(date));
     }//GEN-LAST:event_searchActionPerformed
 
     private void displayButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_displayButtonActionPerformed
-        // TODO add your handling code here:
+            outputZone.setText(stats.displayRecords());
     }//GEN-LAST:event_displayButtonActionPerformed
 
     private void backActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backActionPerformed
