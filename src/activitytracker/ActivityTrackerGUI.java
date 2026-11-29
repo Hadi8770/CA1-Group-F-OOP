@@ -50,7 +50,7 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
         jRadioButton3 = new javax.swing.JRadioButton();
         jButton5 = new javax.swing.JButton();
         jScrollPane2 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JScrollPane();
+        jTextArea1 = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setFont(new java.awt.Font("Castellar", 0, 10)); // NOI18N
@@ -188,7 +188,7 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
         }
 
         try {
-            int steps = Integer.parse(stepsText);
+            int steps = Integer.parseInt(stepsText);
             double hours = Double.parseDouble(hoursText);
 
             if(steps > 9999 && hours > 1.0) {
