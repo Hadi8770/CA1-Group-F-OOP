@@ -47,6 +47,7 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
         jScrollPane2 = new javax.swing.JScrollPane();
         outputZone = new javax.swing.JTextArea();
         goActivity = new javax.swing.JButton();
+        GoalButton = new javax.swing.JButton();
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -98,6 +99,9 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
         goActivity.setText("Previusly Page");
         goActivity.addActionListener(this::goActivityActionPerformed);
 
+        GoalButton.setText("Goal");
+        GoalButton.addActionListener(this::GoalButtonActionPerformed);
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -123,9 +127,12 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
                             .addComponent(amountField, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(amountW)
                             .addComponent(date, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(dateField, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(goActivity))
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                            .addComponent(dateField, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(goActivity)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(GoalButton)))
                 .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
@@ -153,7 +160,9 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(goActivity)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(goActivity)
+                    .addComponent(GoalButton))
                 .addContainerGap(14, Short.MAX_VALUE))
         );
 
@@ -225,6 +234,11 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
     }
     }//GEN-LAST:event_deleteActionPerformed
 
+    private void GoalButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GoalButtonActionPerformed
+        new HydratationGoalGUI().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_GoalButtonActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -251,6 +265,7 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton GoalButton;
     private javax.swing.JButton addButton;
     private javax.swing.JTextField amountField;
     private javax.swing.JLabel amountW;
