@@ -35,6 +35,7 @@ public class HydratationGoalGUI extends javax.swing.JFrame {
      */
     public HydratationGoalGUI() {
         initComponents();
+        OutputZone.setEditable(false);
     }
 
     /**
@@ -58,11 +59,11 @@ public class HydratationGoalGUI extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setText("Daily Hydratation Goal");
+        jLabel1.setText("Daily Hydration Goal");
 
         jLabel2.setText("Date:");
 
-        jLabel3.setText("Daily Goa(ml)l:");
+        jLabel3.setText("Daily Goa(ml):");
 
         dateGoal.addActionListener(this::dateGoalActionPerformed);
 
