@@ -49,6 +49,8 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
         jRadioButton2 = new javax.swing.JRadioButton();
         jRadioButton3 = new javax.swing.JRadioButton();
         jButton5 = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTextArea1 = new javax.swing.JScrollPane();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setFont(new java.awt.Font("Castellar", 0, 10)); // NOI18N
@@ -65,15 +67,6 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
 
         jButton1.setText("confirm");
         jButton1.addActionListener(this::jButton1ActionPerformed);
-
-        jButton2.setText("goals/set goals");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
-
-        goSleep.setText("previusly page");
-        goSleep.addActionListener(this::goSleepActionPerformed);
-
-        goHydratation.setText("next page");
-        goHydratation.addActionListener(this::goHydratationActionPerformed);
 
         jLabel4.setBackground(java.awt.Color.white);
         jLabel4.setText("what excersice's have you done today:");
