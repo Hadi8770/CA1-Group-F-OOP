@@ -168,8 +168,8 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
-        String steps = jTextField1.getText();
-        String hours = jTextField2.getText();
+        String stepsText = jTextField1.getText();
+        String hoursText = jTextField2.getText();
 
         String exercise = "";
         if (jRadioButton1.isSelected()) {
@@ -180,7 +180,7 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
             exercise = "Cycling";
         }
 
-        ActivityRecord newRecord = new ActivityRecord(steps, hours, exercise);
+        ActivityRecord newRecord = new ActivityRecord(stepsText, hoursText, exercise);
 
         if (currentIndex < activityArray.length) {
             activityArray[currentIndex] = newRecord;
