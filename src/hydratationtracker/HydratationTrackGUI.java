@@ -86,6 +86,7 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
         displayButton.addActionListener(this::displayButtonActionPerformed);
 
         delete.setText("Delete");
+        delete.addActionListener(this::deleteActionPerformed);
 
         search.setText("Search");
         search.addActionListener(this::searchActionPerformed);
@@ -212,6 +213,17 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
         new ActivityTrackerGUI().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_goActivityActionPerformed
+
+    private void deleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteActionPerformed
+    String date = dateField.getText();
+    int amount = Integer.parseInt(amountField.getText());
+
+    if (stats.deleteRecord(date, amount)) {
+    outputZone.setText("Record deleted successfully!");
+    } else {
+    outputZone.setText("Record not found.");
+    }
+    }//GEN-LAST:event_deleteActionPerformed
 
     /**
      * @param args the command line arguments
