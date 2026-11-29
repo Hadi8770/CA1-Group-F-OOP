@@ -9,6 +9,7 @@ import activitytracker.ActivityTrackerGUI;
 import hydratationtracker.HydratationTrackGUI;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
+import java.io.*;
 /**
  *
  * @author hadis
@@ -23,6 +24,54 @@ public class SleepTrackerGUI extends javax.swing.JFrame {
      */
     public SleepTrackerGUI() {
         initComponents();
+        loadUser();
+    }
+    
+    private void saveUsers(){
+        try{
+            BufferedWriter writer = new BufferedWriter(
+                    new FileWriter("users.txt"));
+            
+            for (AgeGroup user : users){
+                writer.write(user.getName() + "|" + user.getAge());
+                writer.newLine();
+            }
+            
+            writer.close();
+        }catch (IOException e){
+            JOptionPane.showMessageDialog(this, "Error savings users.");
+        }
+    }
+    
+    private void loadUser(){
+        File file = new File("users.txt");
+        
+        if(!file.exists()){
+            return;
+        }
+        
+        try{
+            BufferedReader reader = new  BufferedReader(
+            new FileReader(file));
+            
+            String line;
+            
+            while ((line = reader.readLine()) != null) {
+                String[] data = line.split("\\|");
+                
+                if(data.length == 2) {
+                    String name  = data[0];
+                    int age = Integer.parseInt(data[1]);
+                    
+                    AgeGroup user = new AgeGroup(name, age);
+                    users.add(user);
+                }
+            }
+            
+            reader.close();
+        }catch(IOException | NumberFormatException e){
+            JOptionPane.showMessageDialog(this, "Error loading the user");
+        }
     }
 
     /**
@@ -49,6 +98,8 @@ public class SleepTrackerGUI extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         jTextField3 = new javax.swing.JTextField();
         showUser = new javax.swing.JButton();
+        searchUser = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(102, 0, 102));
@@ -83,50 +134,59 @@ public class SleepTrackerGUI extends javax.swing.JFrame {
         showUser.setText("Display User");
         showUser.addActionListener(this::showUserActionPerformed);
 
+        searchUser.setText("Search User");
+        searchUser.addActionListener(this::searchUserActionPerformed);
+
+        jButton1.setText("Delete User");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 253, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(228, 228, 228)
-                                .addComponent(Comfirm)
-                                .addGap(0, 0, Short.MAX_VALUE))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(PreviousPage)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jLabel4)
-                                .addGap(99, 99, 99)
-                                .addComponent(facts)))
-                        .addGap(35, 35, 35))
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel3)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel2)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel5)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(132, 132, 132))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(showUser)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jProgressBar1, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(PreviousPage)
                         .addGap(112, 112, 112)
-                        .addComponent(goActivity)
-                        .addGap(22, 22, 22))))
+                        .addComponent(jLabel4)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(facts)
+                        .addGap(35, 35, 35))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                                    .addComponent(jLabel3)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(jPanel1Layout.createSequentialGroup()
+                                    .addComponent(jLabel2)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(13, 13, 13)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(searchUser)
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(showUser)
+                                        .addGap(89, 89, 89)
+                                        .addComponent(jProgressBar1, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel5)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 103, Short.MAX_VALUE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(goActivity)
+                            .addComponent(jButton1))
+                        .addGap(15, 15, 15))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 253, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(Comfirm)
+                        .addGap(85, 85, 85))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -134,7 +194,7 @@ public class SleepTrackerGUI extends javax.swing.JFrame {
                 .addGap(14, 14, 14)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(facts)
-                    .addComponent(jLabel4)
+                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(PreviousPage))
                 .addGap(28, 28, 28)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -145,23 +205,23 @@ public class SleepTrackerGUI extends javax.swing.JFrame {
                     .addComponent(jLabel2)
                     .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel5)
+                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 24, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel5))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 45, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(Comfirm)
-                        .addGap(28, 28, 28))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addGap(36, 36, 36)))
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(goActivity)
-                        .addComponent(showUser))
-                    .addComponent(jProgressBar1, javax.swing.GroupLayout.PREFERRED_SIZE, 9, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(19, 19, 19))
+                    .addComponent(Comfirm)
+                    .addComponent(jLabel1))
+                .addGap(53, 53, 53)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(searchUser)
+                    .addComponent(jButton1))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(goActivity)
+                    .addComponent(jProgressBar1, javax.swing.GroupLayout.PREFERRED_SIZE, 9, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(showUser))
+                .addGap(14, 14, 14))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -179,23 +239,51 @@ public class SleepTrackerGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void ComfirmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ComfirmActionPerformed
-        // TODO add your handling code here:
+        
         String name = jTextField1.getText();
-        int age = Integer.parseInt(jTextField2.getText());
-        double hoursSleep = Double.parseDouble(jTextField3.getText());
+        String ageText = jTextField2.getText();
+        String hoursText = jTextField3.getText();
         
-        AgeGroup user = new AgeGroup(name, age);
+       
+        //checking if the fields is empty
+        if(name.isEmpty()|| ageText.isEmpty() || hoursText.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Please fill in all the details.","Error", JOptionPane.ERROR_MESSAGE);
+           return;
+        }
         
-        SleepRecommendation sleep = new SleepRecommendation(user.getAge());
+        //check if age and sleep hours are numbers
+        try{
+            int age = Integer.parseInt(ageText);
+            double hoursSleep = Double.parseDouble(hoursText);
+            
+            //check if valid
+            if(age < 6 || age > 120){
+                JOptionPane.showMessageDialog(this,"Please enter a valid age between 6 and 120", "Invalid Age", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
+            //check valid sleep hours 
+            if(hoursSleep < 0  || hoursSleep > 24){
+                JOptionPane.showMessageDialog(this, "Please enter the amount of sleep between 0 and 24.", "Invalid sleep hours", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            AgeGroup user = new AgeGroup(name, age);
         
-        users.add(user);
+            SleepRecommendation sleep = new SleepRecommendation(user.getAge());
         
-        int percentage = sleep.getProgress(hoursSleep);
+            users.add(user);
+            saveUsers();
         
-        jProgressBar1.setValue(percentage);
-        jProgressBar1.setString(percentage + "%");
+            int percentage = sleep.getProgress(hoursSleep);
         
-        jLabel1.setText("<html>" + "Hello " + user.getName() + ",<br>" + "Age Group: " + user.getAgeGroup() + "!<br>" + "you need " + sleep.getSleepHours() + " hours of sleep per night." + " You slept for: " + hoursSleep + "hours.<br>" + "Sleep Progress: "  + percentage + "%" + "</html>");
+            jProgressBar1.setValue(percentage);
+            jProgressBar1.setString(percentage + "%");
+        
+            jLabel1.setText("<html>" + "Hello " + user.getName() + ",<br>" + "Age Group: " + user.getAgeGroup() + "!<br>" + "you need " + sleep.getSleepHours() + " hours of sleep per night." + " You slept for: " + hoursSleep + "hours.<br>" + "Sleep Progress: "  + percentage + "%" + "</html>");
+        } catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(this, "Age and sleep hours  must be numbers.", "Invalid input", JOptionPane.ERROR_MESSAGE);
+        }
+        
     }//GEN-LAST:event_ComfirmActionPerformed
 
     private void goActivityActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_goActivityActionPerformed
@@ -239,6 +327,56 @@ public class SleepTrackerGUI extends javax.swing.JFrame {
          }
     }//GEN-LAST:event_showUserActionPerformed
 
+    private void searchUserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchUserActionPerformed
+        // TODO add your handling code here:
+        String searchName = JOptionPane.showInputDialog(this, "Enter the name to search:");
+        
+        if(searchName == null){
+            return;
+        }
+        
+        boolean found = false;
+        
+        for(AgeGroup user : users){
+            if (user.getName().equalsIgnoreCase(searchName)){
+                
+                JOptionPane.showMessageDialog(this, "User found!\n" + "Name: " + user.getName() + "\n" + "Age: " + user.getAge() + "\n" + "Age Group: " + user.getAgeGroup());
+                
+                found = true;
+                break;
+            }
+        }
+        if(!found){
+            JOptionPane.showMessageDialog(this, "User not found");
+        }
+    }//GEN-LAST:event_searchUserActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        String deleteName = JOptionPane.showInputDialog(this, "Enter the name of the user to delete:");
+        
+        if(deleteName == null){
+            return;
+        }
+        
+        boolean deleted = false;
+        
+        for (int i = 0; i< users.size(); i++){
+            if (users.get(i).getName().equalsIgnoreCase(deleteName)){
+                users.remove(i);
+                saveUsers();
+                deleted = true;
+                break;
+            }
+        }
+        
+        if(deleted){
+            JOptionPane.showMessageDialog(this, "User deleted successfully!");
+        }else{
+            JOptionPane.showMessageDialog(this, "User not found");
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -269,6 +407,7 @@ public class SleepTrackerGUI extends javax.swing.JFrame {
     private javax.swing.JButton PreviousPage;
     private javax.swing.JButton facts;
     private javax.swing.JButton goActivity;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -279,6 +418,7 @@ public class SleepTrackerGUI extends javax.swing.JFrame {
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextField3;
+    private javax.swing.JButton searchUser;
     private javax.swing.JButton showUser;
     // End of variables declaration//GEN-END:variables
 }
