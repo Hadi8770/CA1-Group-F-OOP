@@ -187,6 +187,16 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
             currentIndex++;
         }
 
+        try {
+            int steps = Integer.parse(stepsText);
+            double hours = Double.parseDouble(hoursText);
+
+            if(steps > 9999 && hours > 1.0) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Goal complete", "Well done!", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            }
+        } catch (NumberFormatException e) {
+        }
+
         jTextArea1.setText("");
         for (int i = 0; i < currentIndex; i++) {
             jTextArea1.append(activityArray[i].getSummary());
