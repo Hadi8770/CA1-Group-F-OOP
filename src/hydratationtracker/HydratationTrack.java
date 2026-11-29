@@ -9,6 +9,7 @@ package hydratationtracker;
  * @author uevor
  */
 public class HydratationTrack {
+    
     private int amount;
     private String date;
 
