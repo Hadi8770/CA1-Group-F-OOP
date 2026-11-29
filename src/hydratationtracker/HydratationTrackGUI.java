@@ -6,6 +6,10 @@ package hydratationtracker;
 import healthtrack.HealthTrackGUI;
 import activitytracker.ActivityTrackerGUI;
 import hydratationtracker.HydratationTrackGUI;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 /**
  *
  * @author uevor
@@ -14,7 +18,22 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
     private HydratationStats stats = new HydratationStats();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(HydratationTrackGUI.class.getName());
+    
+    // Validate the date format
+    private boolean validDate(String date) {
+        try {
+            DateTimeFormatter format = DateTimeFormatter
+                .ofPattern("dd/MM/uuuu")
+                .withResolverStyle(ResolverStyle.STRICT);
 
+            LocalDate.parse(date, format);
+            return true;
+
+        }    
+        catch (DateTimeParseException e) {
+            return false;
+        }
+    }
     /**
      * Creates new form HydratationTrackGUI
      */
@@ -191,20 +210,34 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_dateFieldActionPerformed
 
     private void addButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addButtonActionPerformed
-            String date = dateField.getText();
-            int amount = Integer.parseInt(amountField.getText());
+        try {
+            String date = dateField.getText().trim();
+            int amount = Integer.parseInt(amountField.getText().trim());
+            if (!validDate(date)) {
+                outputZone.setText("Enter a valid date (dd/MM/yyyy).");
+                return;
+            }
 
+            if (amount <= 0) {
+                outputZone.setText("Amount must be greater than zero.");
+                return;
+            }
             HydratationTrack record = new HydratationTrack(amount, date);
-
             stats.addRecord(record);
-
             outputZone.setText("Record added successfully!");
+        } 
+            catch (NumberFormatException e) {
+                outputZone.setText("Enter a valid amount.");
+            }
     }//GEN-LAST:event_addButtonActionPerformed
 
     private void searchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchActionPerformed
-            String date = dateField.getText();
-
-            outputZone.setText(stats.searchRecord(date));
+        String date = dateField.getText().trim();
+        if (!validDate(date)) {
+            outputZone.setText("Enter a valid date (dd/MM/yyyy).");
+            return;
+        }
+        outputZone.setText(stats.searchRecord(date));
     }//GEN-LAST:event_searchActionPerformed
 
     private void displayButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_displayButtonActionPerformed
@@ -224,14 +257,23 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_goActivityActionPerformed
 
     private void deleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteActionPerformed
-    String date = dateField.getText();
-    int amount = Integer.parseInt(amountField.getText());
-
-    if (stats.deleteRecord(date, amount)) {
-    outputZone.setText("Record deleted successfully!");
-    } else {
-    outputZone.setText("Record not found.");
-    }
+    try {
+        String date = dateField.getText().trim();
+        int amount = Integer.parseInt(amountField.getText().trim());
+        if (!validDate(date) || amount <= 0) {
+            outputZone.setText("Enter a valid date and amount.");
+            return;
+        }
+        if (stats.deleteRecord(date, amount)) {
+            outputZone.setText("Record deleted successfully!");
+        } 
+        else {
+            outputZone.setText("Record not found.");
+        }
+    }   
+        catch (NumberFormatException e) {
+            outputZone.setText("Enter a valid amount.");
+        }
     }//GEN-LAST:event_deleteActionPerformed
 
     private void GoalButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GoalButtonActionPerformed

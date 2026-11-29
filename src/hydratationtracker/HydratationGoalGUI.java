@@ -3,7 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package hydratationtracker;
-
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 /**
  *
  * @author uevor
@@ -12,6 +15,21 @@ public class HydratationGoalGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(HydratationGoalGUI.class.getName());
     private HydratationStats stats = new HydratationStats();
+    // Validate the date format
+    private boolean validDate(String date) {
+        try {
+            DateTimeFormatter format = DateTimeFormatter
+                .ofPattern("dd/MM/uuuu")
+                .withResolverStyle(ResolverStyle.STRICT);
+
+            LocalDate.parse(date, format);
+            return true;
+
+        } 
+        catch (DateTimeParseException e) {
+            return false;
+        }
+}
     /**
      * Creates new form HydratationGoalGUI
      */
@@ -109,32 +127,39 @@ public class HydratationGoalGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_dateGoalActionPerformed
 
     private void CalculateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CalculateActionPerformed
-        String date = dateGoal.getText();
-    int goal = Integer.parseInt(dailyGoal.getText());
+        try {
+            String date = dateGoal.getText().trim();
+            int goal = Integer.parseInt(dailyGoal.getText().trim());
+            if (!validDate(date)) {
+                OutputZone.setText("Enter a valid date (dd/MM/yyyy).");
+                return;
+            }
+            if (goal <= 0) {
+                OutputZone.setText("Enter a valid goal.");
+                return;
+            }
 
-    if (goal <= 0) {
-    OutputZone.setText("Enter a valid goal.");
-    return;
-    }
+            HydratationGoal dailyGoal = new HydratationGoal(goal);
+            int total = stats.calculateTotal(date);
+            int remaining = dailyGoal.calculateRemaining(total);
+            double progress = dailyGoal.calculateProgress(total);
+            OutputZone.setText(
+                    "Total consumed: " + total + " ml\n"
+                    + "Daily goal: " + goal + " ml\n"
+                    + "Remaining: " + remaining + " ml\n"
+                    + "Progress: " + String.format("%.2f", progress) + "%\n"
+            );
 
-    HydratationGoal dailyGoal = new HydratationGoal(goal);
-
-    int total = stats.calculateTotal(date);
-    int remaining = dailyGoal.calculateRemaining(total);
-    double progress = dailyGoal.calculateProgress(total);
-
-    OutputZone.setText(
-        "Total consumed: " + total + " ml\n"
-        + "Daily goal: " + goal + " ml\n"
-        + "Remaining: " + remaining + " ml\n"
-        + "Progress: " + String.format("%.2f", progress) + "%\n"
-    );
-
-    if (dailyGoal.goalReached(total)) {
-    OutputZone.append("Daily goal reached!");
-    } else {
-    OutputZone.append("Daily goal not reached yet.");
-    }
+            if (dailyGoal.goalReached(total)) {
+                OutputZone.append("Daily goal reached!");
+            } 
+            else {
+                OutputZone.append("Daily goal not reached yet.");
+            }
+        } 
+            catch (NumberFormatException e) {
+                OutputZone.setText("Enter a valid goal.");
+            }
     }//GEN-LAST:event_CalculateActionPerformed
 
     private void BackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackActionPerformed

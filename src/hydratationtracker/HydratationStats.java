@@ -87,9 +87,21 @@ public class HydratationStats  implements FileStorage {
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
                 String[] data = line.split(",");
-                String date = data[0];
-                int amount = Integer.parseInt(data[1]);
-                records.add(new HydratationTrack(amount, date));
+
+                if (data.length == 2) {
+                    try {
+                        String date = data[0];
+                        int amount = Integer.parseInt(data[1]);
+
+                        if (amount > 0) {
+                            records.add(new HydratationTrack(amount, date));
+                        }
+
+                    } 
+                        catch (NumberFormatException e) {
+                            System.out.println("Invalid record skipped.");
+                        }
+                }
             }
         } 
         catch (IOException e) {
