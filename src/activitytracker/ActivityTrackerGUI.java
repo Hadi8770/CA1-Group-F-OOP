@@ -218,11 +218,6 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_jButton5ActionPerformed
 
-    private void goSleepActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_goSleepActionPerformed
-        // TODO add your handling code here:
-        new SleepTrackerGUI().setVisible(true);
-        this.dispose();
-    }//GEN-LAST:event_goSleepActionPerformed
 
     /**
      * @param args the command line arguments
@@ -250,10 +245,7 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton goHydratation;
-    private javax.swing.JButton goSleep;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
