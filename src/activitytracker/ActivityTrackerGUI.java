@@ -81,8 +81,12 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
         jRadioButton3.setText("Cycling");
         jRadioButton3.addActionListener(this::jRadioButton3ActionPerformed);
 
-        jButton5.setText("Back to menu");
+        jButton5.setText("Back");
         jButton5.addActionListener(this::jButton5ActionPerformed);
+
+        jTextArea1.setColumns(20);
+        jTextArea1.setRows(5);
+        jScrollPane2.setViewportView(jTextArea1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
