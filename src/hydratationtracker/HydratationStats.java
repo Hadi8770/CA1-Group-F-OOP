@@ -96,4 +96,14 @@ public class HydratationStats  implements FileStorage {
             System.out.println("Error loading records.");
         }
     }
+    // Calculate total water consumed on a specific date
+    public int calculateTotal(String date) {
+        int total = 0;
+        for (HydratationTrack record : records) {
+            if (record.getDate().equals(date)) {
+                total += record.getAmount();
+            }
+        }
+        return total;
+    }
 }
