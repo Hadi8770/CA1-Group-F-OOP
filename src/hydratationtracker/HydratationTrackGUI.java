@@ -11,6 +11,7 @@ import hydratationtracker.HydratationTrackGUI;
  * @author uevor
  */
 public class HydratationTrackGUI extends javax.swing.JFrame {
+    private HydratationStats stats = new HydratationStats();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(HydratationTrackGUI.class.getName());
 
@@ -180,7 +181,14 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_dateFieldActionPerformed
 
     private void addButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addButtonActionPerformed
-            
+            String date = dateField.getText();
+            int amount = Integer.parseInt(amountField.getText());
+
+            HydratationTrack record = new HydratationTrack(amount, date);
+
+            stats.addRecord(record);
+
+            outputZone.setText("Record added successfully!");
     }//GEN-LAST:event_addButtonActionPerformed
 
     private void searchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchActionPerformed
