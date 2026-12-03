@@ -95,9 +95,13 @@
                               <Component id="amountW" alignment="0" min="-2" max="-2" attributes="0"/>
                               <Component id="date" min="-2" pref="37" max="-2" attributes="0"/>
                               <Component id="dateField" alignment="0" min="-2" pref="71" max="-2" attributes="0"/>
-                              <Component id="goActivity" alignment="0" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                      </Group>
+                      <Group type="102" alignment="0" attributes="0">
+                          <Component id="goActivity" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
+                          <Component id="GoalButton" min="-2" max="-2" attributes="0"/>
                       </Group>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
@@ -132,7 +136,10 @@
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Component id="jScrollPane2" min="-2" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
-                  <Component id="goActivity" min="-2" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="3" attributes="0">
+                      <Component id="goActivity" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="GoalButton" alignment="3" min="-2" max="-2" attributes="0"/>
+                  </Group>
                   <EmptySpace pref="14" max="32767" attributes="0"/>
               </Group>
           </Group>
@@ -161,7 +168,7 @@
         </Component>
         <Component class="javax.swing.JLabel" name="title">
           <Properties>
-            <Property name="text" type="java.lang.String" value="HYDRATATION TRACKER"/>
+            <Property name="text" type="java.lang.String" value="Hydration Tracker"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JButton" name="back">
@@ -192,6 +199,9 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Delete"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="deleteActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="search">
           <Properties>
@@ -218,10 +228,18 @@
         </Container>
         <Component class="javax.swing.JButton" name="goActivity">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Previusly Page"/>
+            <Property name="text" type="java.lang.String" value="Previous Page"/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="goActivityActionPerformed"/>
+          </Events>
+        </Component>
+        <Component class="javax.swing.JButton" name="GoalButton">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Goal"/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="GoalButtonActionPerformed"/>
           </Events>
         </Component>
       </SubComponents>

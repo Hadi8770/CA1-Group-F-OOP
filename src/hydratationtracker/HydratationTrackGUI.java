@@ -6,19 +6,40 @@ package hydratationtracker;
 import healthtrack.HealthTrackGUI;
 import activitytracker.ActivityTrackerGUI;
 import hydratationtracker.HydratationTrackGUI;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 /**
  *
  * @author uevor
  */
 public class HydratationTrackGUI extends javax.swing.JFrame {
+    private HydratationStats stats = new HydratationStats();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(HydratationTrackGUI.class.getName());
+    
+    // Validate the date format
+    private boolean validDate(String date) {
+        try {
+            DateTimeFormatter format = DateTimeFormatter
+                .ofPattern("dd/MM/uuuu")
+                .withResolverStyle(ResolverStyle.STRICT);
 
+            LocalDate.parse(date, format);
+            return true;
+
+        }    
+        catch (DateTimeParseException e) {
+            return false;
+        }
+    }
     /**
      * Creates new form HydratationTrackGUI
      */
     public HydratationTrackGUI() {
         initComponents();
+        outputZone.setEditable(false);
     }
 
     /**
@@ -46,6 +67,7 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
         jScrollPane2 = new javax.swing.JScrollPane();
         outputZone = new javax.swing.JTextArea();
         goActivity = new javax.swing.JButton();
+        GoalButton = new javax.swing.JButton();
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -73,7 +95,7 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
 
         amountW.setText("Amount (ml):");
 
-        title.setText("HYDRATATION TRACKER");
+        title.setText("Hydration Tracker");
 
         back.setText("Back to menu");
         back.addActionListener(this::backActionPerformed);
@@ -85,6 +107,7 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
         displayButton.addActionListener(this::displayButtonActionPerformed);
 
         delete.setText("Delete");
+        delete.addActionListener(this::deleteActionPerformed);
 
         search.setText("Search");
         search.addActionListener(this::searchActionPerformed);
@@ -93,8 +116,11 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
         outputZone.setRows(5);
         jScrollPane2.setViewportView(outputZone);
 
-        goActivity.setText("Previusly Page");
+        goActivity.setText("Previous Page");
         goActivity.addActionListener(this::goActivityActionPerformed);
+
+        GoalButton.setText("Goal");
+        GoalButton.addActionListener(this::GoalButtonActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -121,9 +147,12 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
                             .addComponent(amountField, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(amountW)
                             .addComponent(date, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(dateField, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(goActivity))
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                            .addComponent(dateField, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(goActivity)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(GoalButton)))
                 .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
@@ -151,7 +180,9 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(goActivity)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(goActivity)
+                    .addComponent(GoalButton))
                 .addContainerGap(14, Short.MAX_VALUE))
         );
 
@@ -180,15 +211,38 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_dateFieldActionPerformed
 
     private void addButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addButtonActionPerformed
-            
+        try {
+            String date = dateField.getText().trim();
+            int amount = Integer.parseInt(amountField.getText().trim());
+            if (!validDate(date)) {
+                outputZone.setText("Enter a valid date (dd/MM/yyyy).");
+                return;
+            }
+
+            if (amount <= 0) {
+                outputZone.setText("Amount must be greater than zero.");
+                return;
+            }
+            HydratationTrack record = new HydratationTrack(amount, date);
+            stats.addRecord(record);
+            outputZone.setText("Record added successfully!");
+        } 
+            catch (NumberFormatException e) {
+                outputZone.setText("Enter a valid amount.");
+            }
     }//GEN-LAST:event_addButtonActionPerformed
 
     private void searchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchActionPerformed
-        // TODO add your handling code here:
+        String date = dateField.getText().trim();
+        if (!validDate(date)) {
+            outputZone.setText("Enter a valid date (dd/MM/yyyy).");
+            return;
+        }
+        outputZone.setText(stats.searchRecord(date));
     }//GEN-LAST:event_searchActionPerformed
 
     private void displayButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_displayButtonActionPerformed
-        // TODO add your handling code here:
+            outputZone.setText(stats.displayRecords());
     }//GEN-LAST:event_displayButtonActionPerformed
 
     private void backActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backActionPerformed
@@ -202,6 +256,31 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
         new ActivityTrackerGUI().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_goActivityActionPerformed
+
+    private void deleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteActionPerformed
+    try {
+        String date = dateField.getText().trim();
+        int amount = Integer.parseInt(amountField.getText().trim());
+        if (!validDate(date) || amount <= 0) {
+            outputZone.setText("Enter a valid date and amount.");
+            return;
+        }
+        if (stats.deleteRecord(date, amount)) {
+            outputZone.setText("Record deleted successfully!");
+        } 
+        else {
+            outputZone.setText("Record not found.");
+        }
+    }   
+        catch (NumberFormatException e) {
+            outputZone.setText("Enter a valid amount.");
+        }
+    }//GEN-LAST:event_deleteActionPerformed
+
+    private void GoalButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GoalButtonActionPerformed
+        new HydratationGoalGUI().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_GoalButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -229,6 +308,7 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton GoalButton;
     private javax.swing.JButton addButton;
     private javax.swing.JTextField amountField;
     private javax.swing.JLabel amountW;
