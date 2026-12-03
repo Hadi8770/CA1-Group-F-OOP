@@ -4,9 +4,6 @@
  */
 package activitytracker;
 import healthtrack.HealthTrackGUI;
-import sleeptracker.SleepTrackerGUI;
-import activitytracker.ActivityTrackerGUI;
-import hydratationtracker.HydratationTrackGUI;
 
 /**
  *
@@ -24,7 +21,7 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
      */
     public ActivityTrackerGUI() {
         initComponents();
-        getContentPane().setBackground(java.awt.Color.RED);
+        getContentPane().setBackground(java.awt.Color.WHITE);
         javax.swing.ButtonGroup exerciseButtonGroup = new javax.swing.ButtonGroup();
         exerciseButtonGroup.add(jRadioButton1);
         exerciseButtonGroup.add(jRadioButton2);
@@ -47,14 +44,13 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
         jTextField1 = new javax.swing.JTextField();
         jTextField2 = new javax.swing.JTextField();
         jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        goSleep = new javax.swing.JButton();
-        goHydratation = new javax.swing.JButton();
         jLabel4 = new javax.swing.JLabel();
         jRadioButton1 = new javax.swing.JRadioButton();
         jRadioButton2 = new javax.swing.JRadioButton();
         jRadioButton3 = new javax.swing.JRadioButton();
         jButton5 = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTextArea1 = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setFont(new java.awt.Font("Castellar", 0, 10)); // NOI18N
@@ -72,15 +68,6 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
         jButton1.setText("confirm");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
-        jButton2.setText("goals/set goals");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
-
-        goSleep.setText("previusly page");
-        goSleep.addActionListener(this::goSleepActionPerformed);
-
-        goHydratation.setText("next page");
-        goHydratation.addActionListener(this::goHydratationActionPerformed);
-
         jLabel4.setBackground(java.awt.Color.white);
         jLabel4.setText("what excersice's have you done today:");
 
@@ -94,8 +81,12 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
         jRadioButton3.setText("Cycling");
         jRadioButton3.addActionListener(this::jRadioButton3ActionPerformed);
 
-        jButton5.setText("Back to menu");
+        jButton5.setText("Back");
         jButton5.addActionListener(this::jButton5ActionPerformed);
+
+        jTextArea1.setColumns(20);
+        jTextArea1.setRows(5);
+        jScrollPane2.setViewportView(jTextArea1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -121,20 +112,21 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
                                         .addComponent(jButton1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                             .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
                                 .addContainerGap()
-                                .addComponent(jButton2)
-                                .addGap(77, 77, 77)
-                                .addComponent(goSleep)))
+                                .addGap(77, 77, 77)))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addComponent(jTextField1, javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jTextField2, javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jRadioButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(goHydratation))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                             .addComponent(jRadioButton1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jRadioButton2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                      .addContainerGap()
+                      .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 400, javax.swing.GroupLayout.PREFERRED_SIZE)
+                      .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -164,12 +156,9 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
                 .addComponent(jRadioButton3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 31, Short.MAX_VALUE)
                 .addComponent(jButton1)
-                .addGap(90, 90, 90)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(goHydratation)
-                    .addComponent(goSleep)
-                    .addComponent(jButton2))
-                .addGap(39, 39, 39))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(24, Short.MAX_VALUE))
         );
 
         pack();
@@ -177,8 +166,8 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
-        String steps = jTextField1.getText();
-        String hours = jTextField2.getText();
+        String stepsText = jTextField1.getText();
+        String hoursText = jTextField2.getText();
 
         String exercise = "";
         if (jRadioButton1.isSelected()) {
@@ -189,11 +178,21 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
             exercise = "Cycling";
         }
 
-        ActivityRecord newRecord = new ActivityRecord(steps, hours, exercise);
+        ActivityRecord newRecord = new ActivityRecord(stepsText, hoursText, exercise);
 
         if (currentIndex < activityArray.length) {
             activityArray[currentIndex] = newRecord;
             currentIndex++;
+        }
+
+        try {
+            int steps = Integer.parseInt(stepsText);
+            double hours = Double.parseDouble(hoursText);
+
+            if(steps > 9999 && hours > 1.0) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Goal complete", "Well done!", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            }
+        } catch (NumberFormatException e) {
         }
 
         jTextArea1.setText("");
@@ -207,16 +206,6 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
         jTextField2.setText("");
     }//GEN-LAST:event_jButton1ActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
-
-    private void goHydratationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_goHydratationActionPerformed
-        // TODO add your handling code here:
-        new HydratationTrackGUI().setVisible(true);
-        this.dispose();
-    }//GEN-LAST:event_goHydratationActionPerformed
-
     private void jRadioButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton3ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jRadioButton3ActionPerformed
@@ -227,11 +216,6 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_jButton5ActionPerformed
 
-    private void goSleepActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_goSleepActionPerformed
-        // TODO add your handling code here:
-        new SleepTrackerGUI().setVisible(true);
-        this.dispose();
-    }//GEN-LAST:event_goSleepActionPerformed
 
     /**
      * @param args the command line arguments
@@ -259,10 +243,7 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton goHydratation;
-    private javax.swing.JButton goSleep;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;

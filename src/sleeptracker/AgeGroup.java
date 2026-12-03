@@ -8,50 +8,24 @@ package sleeptracker;
  *
  * @author hadis
  */
-public class AgeGroup {
-    private String name;
-    private int age;
-
-    public AgeGroup(String name, int age) {
-        this.name = name;
-        this.age = age;
+public class AgeGroup extends Person{
+   
+    public AgeGroup(String name, int age){
+        super(name, age);
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setAge(int age) {
-        this.age = age;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public int getAge() {
-        return age;
+    public String getAgeGroup(){
+        if (age <= 12) return "child";
+        else if (age <= 17) return "Teenager";
+        else if (age <= 25) return "Young Adult";
+        else if (age <= 64) return "Adult";
+        else return "Older Adult";
     }
     
-    public String getAgeGroup(){
-        if(age >= 6 && age<= 12){
-            return "child";
-        }
-        else if(age >= 13 && age<= 17){
-            return "Teenager";
-        }
-        else if(age >= 18 && age<= 25){
-            return "Young adult";
-        }
-        else if(age >= 26 && age<= 64){
-            return "Adult";
-        }
-        else if(age >= 65){
-            return "Older Adult";
-        }
-        else{
-            return "Please enter a valid age";
-        }
+    @Override
+    public String displayDetails(){
+        return super.displayDetails() 
+                + "Age Group: " + getAgeGroup() + "\n";
     }
     
 }
