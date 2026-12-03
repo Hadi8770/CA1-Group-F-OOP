@@ -84,7 +84,7 @@ public class HydratationTrackGUI extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel2.setBackground(new java.awt.Color(204, 204, 255));
+        jPanel2.setBackground(new java.awt.Color(102, 255, 102));
         jPanel2.setForeground(new java.awt.Color(255, 255, 102));
 
         dateField.addActionListener(this::dateFieldActionPerformed);
